@@ -56,6 +56,13 @@ if (written !== ENTRY) {
 if (written.includes("\n") || written.includes("\r")) {
   throw new Error("entry.txt must be a single block of text");
 }
+// R2 revision (3 Dec 2026, reviser session): the judge's criterion 4
+// forbids shouting — no exclamation marks, no stacked insults. Fail
+// loudly if a later edit ever adds one, instead of shipping a
+// rule-breaking line to the judge.
+if (written.includes("!")) {
+  throw new Error("entry.txt must not contain exclamation marks (deadpan, not shouting)");
+}
 const sentences = written.split(/(?<=[.!?])\s+/).filter((s) => s.length > 0);
 if (sentences.length < 1 || sentences.length > 2) {
   throw new Error(`entry.txt must be one or two sentences, got ${sentences.length}`);
